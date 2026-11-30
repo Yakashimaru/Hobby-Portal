@@ -30,6 +30,17 @@ def invalid_fields_exception(invalid_fields, valid_fields):
 
 #Simple exception
 def simple_exception(e):
+    try:
+        from .database_connection import DatabaseUnavailableError
+    except ImportError:
+        from common.database_connection import DatabaseUnavailableError
+
+    if isinstance(e, DatabaseUnavailableError):
+        return jsonify({
+            "code": 503,
+            "message": str(e)
+        }), 503
+
     return jsonify({
         "code": 500,
         "message": str(e)
